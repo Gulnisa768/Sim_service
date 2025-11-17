@@ -1,0 +1,69 @@
+balance =100
+while True:
+    print("----- SIM SERVICE -----")
+    print("1. Check Balance")
+    print("2. Recharge")
+    print("3. Internet Package")
+    print("4. Call Package")
+    print("5. Exit")
+
+    ch = input("Enter option: ")
+
+    if ch == "1":
+        print("Your Balance:", balance)
+
+    elif ch == "2":
+        amt = int(input("Enter recharge amount: "))
+        balance = balance + amt
+        print("Recharge successful. New balance =", balance)
+
+    elif ch == "3":
+        print("1. 1GB = 50 rs")
+        print("2. 3GB = 120 rs")
+        p = input("Select package: ")
+
+        if p == "1":
+            if balance >= 50:
+                balance -= 50
+                print("1GB Internet Activated")
+            else:
+                print("Not enough balance")
+
+        elif p == "2":
+            if balance >= 120:
+                balance -= 120
+                print("3GB Internet Activated")
+            else:
+                print("Not enough balance")
+
+        else:
+            print("Invalid option")
+
+    elif ch == "4":
+        print("1. 100 min = 40 rs")
+        print("2. 300 min = 100 rs")
+        c = input("Select package: ")
+
+        if c == "1":
+            if balance >= 40:
+                balance -= 40
+                print("100 Minutes Activated")
+            else:
+                print("Not enough balance")
+
+        elif c == "2":
+            if balance >= 100:
+                balance -= 100
+                print("300 Minutes Activated")
+            else:
+                print("Not enough balance")
+
+        else:
+            print("Invalid option")
+
+    elif ch == "5":
+        print("Program Closed")
+        break
+
+    else:
+        print("Please enter a valid option")
